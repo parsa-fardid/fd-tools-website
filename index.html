@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FD Tools | Official Website</title>
+<meta name="description" content="FD Tools - Professional Windows Utilities">
+<meta name="theme-color" content="#080c16">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080c16;
+    --surface: #101827;
+    --surface2: #141f32;
+    --blue: #398cff;
+    --cyan: #54d6ff;
+    --text: #f4f7ff;
+    --muted: #91a0b7;
+    --border: rgba(255,255,255,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: #1766ff;
+    filter: blur(180px);
+    opacity: .13;
+    top: -200px;
+    right: -100px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(8,12,22,.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    font-size: 25px;
+    letter-spacing: -1px;
+    direction: ltr;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-button {
+    background: var(--blue);
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: #1d72e7;
+    box-shadow: 0 0 25px #398cff55;
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 80px;
+    position: relative;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    background: #398cff12;
+    border: 1px solid #398cff35;
+    border-radius: 50px;
+    color: #79b4ff;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #44d89a;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #44d89a;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.15;
+    font-family: Arial, sans-serif;
+    letter-spacing: -4px;
+    direction: ltr;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #398cff, #65d8ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #2477ed, #439dff);
+    box-shadow: 0 8px 30px #2477ed30;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px #2477ed55;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    background: #ffffff08;
+}
+
+.btn-outline:hover {
+    background: #ffffff12;
+}
+
+.hero-note {
+    margin-top: 25px;
+    color: #74839b;
+    font-size: 11px;
+}
+
+/* PRODUCT PREVIEW */
+
+.preview {
+    position: relative;
+    padding: 18px;
+    border: 1px solid #ffffff15;
+    background: linear-gradient(145deg,#18263c,#0d1422);
+    border-radius: 20px;
+    box-shadow: 0 35px 100px #0008;
+    transform: perspective(1000px) rotateY(-7deg);
+    transition: .5s;
+}
+
+.preview:hover {
+    transform: perspective(1000px) rotateY(0deg) translateY(-5px);
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    direction: ltr;
+}
+
+.preview-brand {
+    font-family: Arial;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.preview-brand span {
+    color: var(--blue);
+}
+
+.window-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.window-dots i {
+    width: 8px;
+    height: 8px;
+    background: #4a607d;
+    border-radius: 50%;
+}
+
+.preview-body {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 15px;
+    padding-top: 20px;
+    min-height: 260px;
+}
+
+.preview-sidebar {
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-left: 10px;
+    direction: rtl;
+}
+
+.side-item {
+    height: 32px;
+    border-radius: 7px;
+    background: #ffffff08;
+}
+
+.side-item.active {
+    background: #398cff30;
+    border: 1px solid #398cff45;
+}
+
+.preview-content {
+    direction: rtl;
+}
+
+.preview-content h3 {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.preview-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.preview-card {
+    padding: 14px 10px;
+    border-radius: 10px;
+    background: #ffffff08;
+    border: 1px solid var(--border);
+}
+
+.preview-card span {
+    font-size: 22px;
+}
+
+.preview-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.preview-bar {
+    margin-top: 15px;
+    height: 7px;
+    background: #ffffff12;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.preview-bar div {
+    height: 100%;
+    width: 68%;
+    background: linear-gradient(90deg,#398cff,#54d6ff);
+    border-radius: 10px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading .tag {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FEATURES */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 28px;
+    background: linear-gradient(145deg,#111c2d,#0c1320);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    border-color: #398cff70;
+    transform: translateY(-7px);
+    background: #14233a;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #398cff18;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+/* ABOUT */
+
+.about-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    padding: 45px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(120deg,#121f34,#0d1421);
+}
+
+.about-box h2 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+.about-label {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.about-stat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.stat-card {
+    padding: 22px;
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat-card h3 {
+    font-size: 23px;
+    color: var(--cyan);
+}
+
+.stat-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* DOWNLOAD */
+
+.download-section {
+    text-align: center;
+}
+
+.download-box {
+    padding: 65px 20px;
+    background:
+    radial-gradient(ellipse at center,#153d70 0%,#101b2c 60%,#0d1420 100%);
+    border: 1px solid #398cff35;
+    border-radius: 22px;
+}
+
+.download-box h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.download-box p {
+    color: #a4b7d1;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.download-info {
+    color: #8da1bd;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+/* DEVELOPER */
+
+.developer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    max-width: 420px;
+    margin: auto;
+}
+
+.developer-avatar {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#398cff,#54d6ff);
+    color: #06101e;
+    border-radius: 15px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.developer-info h3 {
+    font-size: 15px;
+}
+
+.developer-info p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-text {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer-logo {
+    font-family: Arial;
+    font-weight: 900;
+    font-size: 20px;
+    direction: ltr;
+}
+
+.footer-logo span {
+    color: var(--blue);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .hero {
+        padding-top: 150px;
+    }
+
+    .preview {
+        max-width: 550px;
+        margin: auto;
+        width: 100%;
+        transform: none;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: #101827;
+        flex-direction: column;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-box {
+        padding: 25px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .section-heading h2,
+    .download-box h2 {
+        font-size: 25px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            FD <span>TOOLS</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="باز کردن منو" aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#features">امکانات</a></li>
+            <li><a href="#about">درباره برنامه</a></li>
+            <li><a href="#developer">توسعه‌دهنده</a></li>
+        </ul>
+
+        <a href="#download" class="nav-button">دریافت برنامه ↙</a>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+    <div class="hero-text reveal">
+
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            ابزارهای کاربردی برای ویندوز
+        </div>
+
+        <h1>FD <span>TOOLS</span></h1>
+
+        <h2>مدیریت ساده‌تر، تجربه بهتر.</h2>
+
+        <p class="hero-description">
+            FD Tools یک مجموعه ابزار ویندوزی است که با هدف
+            ساده‌سازی دسترسی به امکانات و ابزارهای کاربردی
+            کامپیوتر طراحی شده است.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#download" class="btn btn-primary">
+                ↓ دریافت برنامه
+            </a>
+
+            <a href="#features" class="btn btn-outline">
+                مشاهده امکانات
+            </a>
+        </div>
+
+        <p class="hero-note">
+            طراحی شده برای کاربران ویندوز
+        </p>
+
+    </div>
+
+    <!-- PRODUCT PREVIEW -->
+
+    <div class="preview reveal">
+
+        <div class="preview-top">
+            <div class="preview-brand">
+                FD <span>TOOLS</span>
+            </div>
+
+            <div class="window-dots">
+                <i></i><i></i><i></i>
+            </div>
+        </div>
+
+        <div class="preview-body">
+
+            <div class="preview-sidebar">
+                <div class="side-item active"></div>
+                <div class="side-item"></div>
+                <div class="side-item"></div>
+                <div class="side-item"></div>
+                <div class="side-item"></div>
+            </div>
+
+            <div class="preview-content">
+
+                <h3>داشبورد برنامه</h3>
+
+                <div class="preview-cards">
+
+                    <div class="preview-card">
+                        <span>🖥️</span>
+                        <p>سیستم</p>
+                    </div>
+
+                    <div class="preview-card">
+                        <span>⚙️</span>
+                        <p>تنظیمات</p>
+                    </div>
+
+                    <div class="preview-card">
+                        <span>📊</span>
+                        <p>عملکرد</p>
+                    </div>
+
+                    <div class="preview-card">
+                        <span>🧰</span>
+                        <p>ابزارها</p>
+                    </div>
+
+                </div>
+
+                <div class="preview-bar">
+                    <div></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <span class="tag">CAPABILITIES</span>
+        <h2>امکانات FD Tools</h2>
+        <p>ابزارهای مورد نیاز در یک محیط یکپارچه</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">🖥️</div>
+            <h3>اطلاعات سیستم</h3>
+            <p>دسترسی به اطلاعات و مشخصات سخت‌افزاری کامپیوتر.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">⚙️</div>
+            <h3>ابزارهای ویندوز</h3>
+            <p>دسترسی آسان‌تر به ابزارها و قابلیت‌های سیستم‌عامل.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">📊</div>
+            <h3>مانیتورینگ</h3>
+            <p>بررسی وضعیت و عملکرد منابع مختلف سیستم.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">🧰</div>
+            <h3>ابزارهای کاربردی</h3>
+            <p>مجموعه‌ای از امکانات مفید برای استفاده روزمره.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">🎨</div>
+            <h3>رابط کاربری</h3>
+            <p>محیط گرافیکی مدرن و طراحی‌شده برای تجربه کاربری بهتر.</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">💻</div>
+            <h3>نسخه دسکتاپ</h3>
+            <p>یک نرم‌افزار مستقل برای اجرا در محیط ویندوز.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="about-box reveal">
+
+        <div>
+            <span class="about-label">ABOUT FD TOOLS</span>
+
+            <h2>یک ابزار، امکانات متنوع.</h2>
+
+            <p>
+                هدف FD Tools ارائه یک تجربه ساده و کاربردی
+                برای کاربران کامپیوتر است.
+
+                این پروژه با تمرکز بر رابط کاربری،
+                دسترسی آسان و ابزارهای مفید توسعه داده شده است.
+            </p>
+        </div>
+
+        <div class="about-stat">
+
+            <div class="stat-card">
+                <h3>Windows</h3>
+                <p>پلتفرم هدف</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Desktop</h3>
+                <p>نوع نرم‌افزار</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>FD</h3>
+                <p>نام پروژه</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>1.0</h3>
+                <p>نسخه اولیه</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- DOWNLOAD -->
+
+<section id="download" class="download-section">
+<div class="container">
+
+    <div class="download-box reveal">
+
+        <h2>آماده استفاده از FD Tools هستید؟</h2>
+
+        <p>
+            نسخه ویندوز برنامه را دریافت کنید.
+        </p>
+
+        <!-- لینک دانلود بعداً جایگزین می‌شود -->
+        <a href="#" class="btn btn-primary">
+            ↓ دانلود FD Tools
+        </a>
+
+        <div class="download-info">
+            Windows Desktop Application · Version 1.0
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- DEVELOPER -->
+
+<section id="developer">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <span class="tag">DEVELOPER</span>
+        <h2>توسعه‌دهنده پروژه</h2>
+    </div>
+
+    <div class="developer reveal">
+
+        <div class="developer-avatar">PF</div>
+
+        <div class="developer-info">
+            <h3>Parsa Fardid</h3>
+            <p>Software Developer · Creator of FD Tools</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container footer-inner">
+
+    <div class="footer-logo">
+        FD <span>TOOLS</span>
+    </div>
+
+    <div class="footer-text">
+        © 2026 FD Tools. All Rights Reserved.
+    </div>
+
+    <div class="footer-text">
+        Developed by Parsa Fardid
+    </div>
+
+</div>
+</footer>
+
+<script>
+
+// Mobile menu
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+// Scroll animations
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
