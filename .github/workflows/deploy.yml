@@ -1,0 +1,82 @@
+
+name: FD Tools v1.0 | Production Deployment
+
+run-name: "Deploy FD Tools v1.0 - ${{ github.ref_name }}"
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: fd-tools-production
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Main HTML
+        run: |
+          if [ ! -f index.html ]; then
+            echo "ERROR: index.html not found!"
+            exit 1
+          fi
+
+          echo "index.html found successfully."
+
+      - name: Check HTML File Size
+        run: |
+          SIZE=$(wc -c < index.html)
+
+          if [ "$SIZE" -eq 0 ]; then
+            echo "ERROR: index.html is empty!"
+            exit 1
+          fi
+
+          echo "HTML size: $SIZE bytes"
+
+  deploy:
+    name: Production Deployment
+    needs: validate
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Website Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy Website
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Deployment Summary
+        run: |
+          echo "## FD Tools v1.0 Deployment" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Status: Successfully deployed" >> $GITHUB_STEP_SUMMARY
+          echo "Version: v1.0" >> $GITHUB_STEP_SUMMARY
+          echo "Website: ${{ steps.deployment.outputs.page_url }}" >> $GITHUB_STEP_SUMMARY
